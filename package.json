@@ -1,7 +1,7 @@
 {
   "name": "agendaku-mobile",
-  "version": "1.0.0",
-  "description": "Aplikasi AgendaKu Pengingat Jadwal dan Deadline Program",
+  "version": "2.0.0",
+  "description": "Aplikasi AgendaKu v2 Pengingat Jadwal dan Deadline Program",
   "scripts": {
     "cap:init": "npx cap add android && npx cap sync android",
     "cap:sync": "npx cap sync android",

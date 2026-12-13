@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#2563eb" />
-  <title>AgendaKu — Pengingat Jadwal & Deadline Program</title>
+  <title>AgendaKu — Pengingat Jadwal & Deadline</title>
   <link rel="manifest" href="manifest.json" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -24,9 +24,6 @@
       padding-top: env(safe-area-inset-top);
       padding-bottom: env(safe-area-inset-bottom);
     }
-    .custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
-    .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
-    .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.4); border-radius: 9999px; }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors duration-200">
@@ -50,19 +47,14 @@
         </div>
         <div>
           <h1 class="text-lg font-bold tracking-tight leading-tight">AgendaKu</h1>
-          <p class="text-xs text-slate-500 dark:text-slate-400">Pengingat Jadwal & Deadline Program</p>
+          <p id="userSubtitle" class="text-xs text-slate-500 dark:text-slate-400">Mode Offline (Tersimpan di HP)</p>
         </div>
       </div>
 
       <div class="flex flex-wrap items-center gap-2">
-        <!-- Cloud Sync Status -->
-        <button id="cloudConfigBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-200 dark:border-slate-700 bg-slate-100/70 dark:bg-slate-800 hover:bg-slate-200/70 dark:hover:bg-slate-700 transition">
+        <!-- Simple Gmail Login Button -->
+        <button id="authBtn" type="button" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700 shadow-2xs transition">
           <span id="syncDot" class="w-2 h-2 rounded-full bg-slate-400"></span>
-          <span id="syncStatusText">Penyimpanan Lokal</span>
-        </button>
-
-        <!-- Auth Button -->
-        <button id="authBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700 transition">
           <span id="authBtnText">Login Gmail</span>
         </button>
 
@@ -143,19 +135,19 @@
         </div>
       </div>
 
-      <!-- Data Tools -->
+      <!-- Backup & Data Tools -->
       <div class="pt-2 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs">
         <div class="text-slate-500 dark:text-slate-400">
-          Menampilkan <span id="visibleCount" class="font-semibold text-slate-700 dark:text-slate-200">0</span> item
+          Menampilkan <span id="visibleCount" class="font-semibold text-slate-700 dark:text-slate-200">0</span> jadwal
         </div>
         <div class="flex flex-wrap items-center gap-2">
-          <button id="exportJsonBtn" type="button" class="px-2.5 py-1.5 rounded-md border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition">Export JSON</button>
+          <button id="exportJsonBtn" type="button" class="px-2.5 py-1.5 rounded-md border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition">Simpan Cadangan</button>
           <label class="px-2.5 py-1.5 rounded-md border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer">
-            Import JSON
+            Pulihkan Data
             <input id="importJsonInput" type="file" accept=".json" class="hidden" />
           </label>
-          <button id="loadSampleBtn" type="button" class="px-2.5 py-1.5 rounded-md border border-blue-200 dark:border-blue-900/50 text-blue-600 dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/40 transition">Muat Contoh</button>
-          <button id="resetDataBtn" type="button" class="px-2.5 py-1.5 rounded-md border border-rose-200 dark:border-rose-900/50 text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition">Reset Kosong</button>
+          <button id="loadSampleBtn" type="button" class="px-2.5 py-1.5 rounded-md border border-blue-200 dark:border-blue-900/50 text-blue-600 dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/40 transition">Isi Contoh</button>
+          <button id="resetDataBtn" type="button" class="px-2.5 py-1.5 rounded-md border border-rose-200 dark:border-rose-900/50 text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition">Hapus Semua</button>
         </div>
       </div>
     </section>
@@ -175,7 +167,7 @@
         <input type="hidden" id="itemId" />
         <div>
           <label class="block text-xs font-semibold mb-1">Judul Kegiatan / Deadline *</label>
-          <input id="itemJudul" type="text" required placeholder="Contoh: Submit Proposal Hibah BIMA" class="w-full px-3.5 py-2 rounded-lg text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          <input id="itemJudul" type="text" required placeholder="Contoh: Rapat Koordinasi atau Kumpul Laporan" class="w-full px-3.5 py-2 rounded-lg text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500" />
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
@@ -201,7 +193,7 @@
         </div>
         <div>
           <label class="block text-xs font-semibold mb-1">Catatan Singkat</label>
-          <textarea id="itemCatatan" rows="3" placeholder="Detail lokasi, tautan dokumen, atau syarat kelengkapan..." class="w-full px-3.5 py-2 rounded-lg text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"></textarea>
+          <textarea id="itemCatatan" rows="3" placeholder="Lokasi, pengingat tambahan, atau keterangan..." class="w-full px-3.5 py-2 rounded-lg text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"></textarea>
         </div>
         <div class="pt-2 flex justify-end gap-2">
           <button type="button" data-close-modal="itemModal" class="px-4 py-2 rounded-lg text-sm border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800">Batal</button>
@@ -211,38 +203,33 @@
     </div>
   </div>
 
-  <!-- Modal Konfigurasi Firebase Cloud -->
-  <div id="cloudConfigModal" class="fixed inset-0 z-50 hidden pointer-events-none items-center justify-center bg-slate-950/60 backdrop-blur-xs p-4">
-    <div class="bg-white dark:bg-slate-900 w-full max-w-lg rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xl overflow-hidden">
-      <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
-        <h2 class="font-bold text-base">Sinkronisasi Cloud & Akun Gmail</h2>
-        <button type="button" data-close-modal="cloudConfigModal" class="text-slate-400 hover:text-slate-600 text-lg">✕</button>
-      </div>
-      <div class="p-5 space-y-3 text-xs">
-        <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
-          Tempel objek JSON <strong>firebaseConfig</strong> dari Firebase Console Anda untuk mengaktifkan login Google (Gmail) dan sinkronisasi Firestore antar-perangkat secara <em>real-time</em>.
-        </p>
-        <textarea id="firebaseConfigInput" rows="6" placeholder='{"apiKey":"...","authDomain":"...","projectId":"...","storageBucket":"...","messagingSenderId":"...","appId":"..."}' class="w-full p-3 rounded-lg font-mono text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"></textarea>
-        <div class="flex justify-between items-center pt-2">
-          <button id="clearFirebaseConfigBtn" type="button" class="text-rose-600 hover:underline">Hapus Konfigurasi</button>
-          <div class="flex gap-2">
-            <button type="button" data-close-modal="cloudConfigModal" class="px-3.5 py-2 rounded-lg border border-slate-200 dark:border-slate-700">Tutup</button>
-            <button id="saveFirebaseConfigBtn" type="button" class="px-3.5 py-2 rounded-lg bg-blue-600 text-white font-semibold">Simpan & Hubungkan</button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
   <script type="module">
     import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js';
-    import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js';
+    import {
+      getAuth,
+      GoogleAuthProvider,
+      signInWithPopup,
+      signInWithRedirect,
+      getRedirectResult,
+      signOut,
+      onAuthStateChanged
+    } from 'https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js';
     import { getFirestore, collection, doc, setDoc, deleteDoc, onSnapshot } from 'https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js';
+
+    // Konfigurasi Firebase proyek agendaku-app-67833
+    const DEFAULT_FIREBASE_CONFIG = {
+      apiKey: "AIzaSyD_NHiHwYzP42qMA5-GPza5uq7EeWa3PPo",
+      authDomain: "agendaku-app-67833.firebaseapp.com",
+      projectId: "agendaku-app-67833",
+      storageBucket: "agendaku-app-67833.firebasestorage.app",
+      messagingSenderId: "608596291605",
+      appId: "1:608596291605:web:92c483048aafc474c6de1c",
+      measurementId: "G-C5WB9JC25E"
+    };
 
     const STORAGE_KEY = 'agendaku_items_v2';
     const THEME_KEY = 'agendaku_theme';
     const SOUND_KEY = 'agendaku_sound';
-    const FB_CONFIG_KEY = 'agendaku_firebase_config';
 
     let items = [];
     let soundEnabled = localStorage.getItem(SOUND_KEY) !== 'false';
@@ -252,7 +239,6 @@
     let auth = null;
     let unsubscribeSnapshot = null;
 
-    // Load local cache (default empty array [])
     function loadLocalItems() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
@@ -267,15 +253,12 @@
       localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
     }
 
-    // Theme setup
     function applyTheme(dark) {
       document.documentElement.classList.toggle('dark', dark);
       document.getElementById('themeToggleBtn').textContent = dark ? '☀️' : '🌙';
       localStorage.setItem(THEME_KEY, dark ? 'dark' : 'light');
     }
-
-    const savedTheme = localStorage.getItem(THEME_KEY);
-    applyTheme(savedTheme === 'dark');
+    applyTheme(localStorage.getItem(THEME_KEY) === 'dark');
 
     function updateSoundIcon() {
       document.getElementById('soundToggleBtn').textContent = soundEnabled ? '🔊' : '🔇';
@@ -302,9 +285,7 @@
       if (item.completed) {
         return { code: 'selesai', label: 'Selesai', badge: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300' };
       }
-      const now = Date.now();
-      const due = new Date(item.deadline).getTime();
-      const diff = due - now;
+      const diff = new Date(item.deadline).getTime() - Date.now();
       if (diff < 0) {
         return { code: 'terlambat', label: 'Terlambat', badge: 'bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-300' };
       }
@@ -357,11 +338,19 @@
 
       const banner = document.getElementById('urgentBanner');
       if (urgentCount > 0) {
-        document.getElementById('urgentBannerText').textContent = `Perhatian: Terdapat ${urgentCount} jadwal mendesak atau melewati tenggat!`;
+        document.getElementById('urgentBannerText').textContent = `Perhatian: Ada ${urgentCount} jadwal mendesak atau melewati tenggat!`;
         banner.classList.remove('hidden');
       } else {
         banner.classList.add('hidden');
       }
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
     }
 
     function render() {
@@ -415,9 +404,9 @@
       if (filtered.length === 0) {
         listEl.innerHTML = `
           <div class="bg-white dark:bg-slate-900 border border-dashed border-slate-300 dark:border-slate-700 rounded-2xl p-10 text-center space-y-3">
-            <p class="text-base font-semibold">Belum ada jadwal atau deadline</p>
+            <p class="text-base font-semibold">Belum ada jadwal tersimpan</p>
             <p class="text-xs text-slate-500 dark:text-slate-400 max-w-md mx-auto">
-              Klik tombol <strong>+ Tambah</strong> di kanan atas untuk mencatat kegiatan baru, atau muat data contoh untuk simulasi.
+              Ketuk tombol <strong>+ Tambah</strong> di kanan atas untuk mencatat kegiatan atau deadline baru.
             </p>
           </div>
         `;
@@ -463,14 +452,6 @@
       }).join('');
     }
 
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
-    }
-
     async function persistItem(item) {
       const idx = items.findIndex(x => x.id === item.id);
       if (idx >= 0) items[idx] = item;
@@ -483,7 +464,7 @@
         try {
           await setDoc(doc(db, 'users', currentUser.uid, 'agendas', item.id), item);
         } catch (err) {
-          console.error('Firestore write failed:', err);
+          console.error('Gagal menyinkronkan ke cloud:', err);
         }
       }
     }
@@ -498,7 +479,7 @@
         try {
           await deleteDoc(doc(db, 'users', currentUser.uid, 'agendas', id));
         } catch (err) {
-          console.error('Firestore delete failed:', err);
+          console.error('Gagal menghapus dari cloud:', err);
         }
       }
     }
@@ -515,7 +496,6 @@
       el.classList.remove('flex', 'pointer-events-auto');
     }
 
-    // Event bindings
     document.getElementById('themeToggleBtn').addEventListener('click', () => {
       applyTheme(!document.documentElement.classList.contains('dark'));
     });
@@ -529,11 +509,11 @@
 
     document.getElementById('notifPermBtn').addEventListener('click', async () => {
       if (!('Notification' in window)) {
-        alert('Browser/WebView ini tidak mendukung notifikasi desktop.');
+        alert('Perangkat ini tidak mendukung notifikasi browser.');
         return;
       }
       const perm = await Notification.requestPermission();
-      alert(perm === 'granted' ? 'Notifikasi pengingat diaktifkan!' : 'Izin notifikasi belum diberikan.');
+      alert(perm === 'granted' ? 'Notifikasi pengingat aktif!' : 'Izin notifikasi belum diberikan.');
     });
 
     document.getElementById('dismissBannerBtn').addEventListener('click', () => {
@@ -618,7 +598,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `agendaku-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.download = `agendaku-cadangan-${new Date().toISOString().slice(0, 10)}.json`;
       a.click();
       URL.revokeObjectURL(url);
     });
@@ -629,7 +609,7 @@
       try {
         const text = await file.text();
         const parsed = JSON.parse(text);
-        if (!Array.isArray(parsed)) throw new Error('Format JSON harus berupa array.');
+        if (!Array.isArray(parsed)) throw new Error('Format file cadangan tidak sesuai.');
         for (const it of parsed) {
           if (it.judul && it.deadline) {
             await persistItem({
@@ -644,9 +624,9 @@
             });
           }
         }
-        alert('Data berhasil diimpor!');
+        alert('Data berhasil dipulihkan!');
       } catch (err) {
-        alert('Gagal mengimpor JSON: ' + err.message);
+        alert('Gagal memulihkan data: ' + err.message);
       }
       e.target.value = '';
     });
@@ -659,15 +639,14 @@
         return d.toISOString().slice(0, 16);
       };
       const samples = [
-        { id: 'sample_1', judul: 'Rapat Koordinasi Tim Program', kategori: 'Kegiatan', prioritas: 'Tinggi', deadline: fmt(3 * 3600 * 1000), catatan: 'Ruang rapat utama & link Zoom', completed: false },
-        { id: 'sample_2', judul: 'Batas Akhir Unggah Laporan Kemajuan', kategori: 'Deadline Program', prioritas: 'Tinggi', deadline: fmt(20 * 3600 * 1000), catatan: 'Pastikan lampiran PDF sudah ditandatangani', completed: false },
-        { id: 'sample_3', judul: 'Evaluasi Berkala & Arsip Dokumen', kategori: 'Lainnya', prioritas: 'Sedang', deadline: fmt(72 * 3600 * 1000), catatan: 'Backup folder ke Google Drive', completed: false }
+        { id: 'sample_1', judul: 'Rapat Koordinasi Tim Program', kategori: 'Kegiatan', prioritas: 'Tinggi', deadline: fmt(3 * 3600 * 1000), catatan: 'Ruang rapat utama', completed: false },
+        { id: 'sample_2', judul: 'Batas Akhir Unggah Laporan', kategori: 'Deadline Program', prioritas: 'Tinggi', deadline: fmt(20 * 3600 * 1000), catatan: 'Pastikan lampiran sudah lengkap', completed: false }
       ];
       for (const s of samples) await persistItem(s);
     });
 
     document.getElementById('resetDataBtn').addEventListener('click', async () => {
-      if (!confirm('Kosongkan seluruh data jadwal?')) return;
+      if (!confirm('Hapus semua jadwal yang tersimpan?')) return;
       const oldIds = items.map(x => x.id);
       items = [];
       saveLocalItems();
@@ -680,57 +659,36 @@
       }
     });
 
-    // Firebase Cloud Setup
-    document.getElementById('cloudConfigBtn').addEventListener('click', () => {
-      document.getElementById('firebaseConfigInput').value = localStorage.getItem(FB_CONFIG_KEY) || '';
-      openModal('cloudConfigModal');
-    });
-
-    document.getElementById('saveFirebaseConfigBtn').addEventListener('click', () => {
-      const raw = document.getElementById('firebaseConfigInput').value.trim();
-      try {
-        const parsed = JSON.parse(raw);
-        if (!parsed.apiKey || !parsed.projectId) throw new Error('apiKey dan projectId wajib ada.');
-        localStorage.setItem(FB_CONFIG_KEY, JSON.stringify(parsed));
-        closeModal('cloudConfigModal');
-        initFirebase(parsed);
-      } catch (err) {
-        alert('Format JSON firebaseConfig tidak valid: ' + err.message);
-      }
-    });
-
-    document.getElementById('clearFirebaseConfigBtn').addEventListener('click', () => {
-      localStorage.removeItem(FB_CONFIG_KEY);
-      closeModal('cloudConfigModal');
-      location.reload();
-    });
-
+    // Simple 1-click Gmail Login
     document.getElementById('authBtn').addEventListener('click', async () => {
-      if (!auth) {
-        openModal('cloudConfigModal');
-        return;
-      }
+      if (!auth) return;
       if (currentUser) {
-        await signOut(auth);
+        if (confirm(`Keluar dari akun ${currentUser.email}?`)) {
+          await signOut(auth);
+        }
       } else {
         try {
           const provider = new GoogleAuthProvider();
-          await signInWithPopup(auth, provider);
+          const isCapacitor = Boolean(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
+          if (isCapacitor) {
+            await signInWithRedirect(auth, provider);
+          } else {
+            await signInWithPopup(auth, provider);
+          }
         } catch (err) {
-          alert('Login Google gagal: ' + err.message);
+          alert('Login Gmail gagal: ' + err.message);
         }
       }
     });
 
-    function initFirebase(config) {
+    function initFirebase() {
       try {
-        const app = initializeApp(config);
+        const app = initializeApp(DEFAULT_FIREBASE_CONFIG);
         auth = getAuth(app);
         db = getFirestore(app);
-        document.getElementById('syncDot').className = 'w-2 h-2 rounded-full bg-amber-400';
-        document.getElementById('syncStatusText').textContent = 'Cloud Siap (Belum Login)';
+        getRedirectResult(auth).catch(err => console.error('Redirect error:', err));
 
-        onAuthStateChanged(auth, (user) => {
+        onAuthStateChanged(auth, async (user) => {
           currentUser = user;
           if (unsubscribeSnapshot) {
             unsubscribeSnapshot();
@@ -738,21 +696,35 @@
           }
           if (user) {
             document.getElementById('syncDot').className = 'w-2 h-2 rounded-full bg-emerald-500';
-            document.getElementById('syncStatusText').textContent = user.email || 'Tersinkronisasi';
+            document.getElementById('userSubtitle').textContent = user.email || 'Akun Gmail Terhubung';
             document.getElementById('authBtnText').textContent = 'Keluar';
 
+            const localBeforeLogin = [...items];
             const colRef = collection(db, 'users', user.uid, 'agendas');
-            unsubscribeSnapshot = onSnapshot(colRef, (snap) => {
+            let firstLoad = true;
+
+            unsubscribeSnapshot = onSnapshot(colRef, async (snap) => {
               const cloudItems = [];
               snap.forEach(d => cloudItems.push(d.data()));
+
+              // Otomatis unggah jadwal lokal jika akun cloud masih kosong
+              if (firstLoad && cloudItems.length === 0 && localBeforeLogin.length > 0) {
+                firstLoad = false;
+                for (const localIt of localBeforeLogin) {
+                  await setDoc(doc(db, 'users', user.uid, 'agendas', localIt.id), localIt);
+                }
+                return;
+              }
+              firstLoad = false;
+
               items = cloudItems;
               saveLocalItems();
               render();
               checkReminders();
             });
           } else {
-            document.getElementById('syncDot').className = 'w-2 h-2 rounded-full bg-amber-400';
-            document.getElementById('syncStatusText').textContent = 'Cloud Siap (Belum Login)';
+            document.getElementById('syncDot').className = 'w-2 h-2 rounded-full bg-slate-400';
+            document.getElementById('userSubtitle').textContent = 'Mode Offline (Tersimpan di HP)';
             document.getElementById('authBtnText').textContent = 'Login Gmail';
             loadLocalItems();
             render();
@@ -763,16 +735,11 @@
       }
     }
 
-    // Bootstrap
     loadLocalItems();
     render();
     checkReminders();
     setInterval(() => { render(); checkReminders(); }, 30000);
-
-    const savedFbConfig = localStorage.getItem(FB_CONFIG_KEY);
-    if (savedFbConfig) {
-      try { initFirebase(JSON.parse(savedFbConfig)); } catch {}
-    }
+    initFirebase();
   </script>
 </body>
 </html>
