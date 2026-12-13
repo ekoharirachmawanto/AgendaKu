@@ -1,0 +1,9 @@
+{
+  "name": "AgendaKu — Pengingat Jadwal & Deadline",
+  "short_name": "AgendaKu",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#2563eb",
+  "orientation": "portrait"
+}
